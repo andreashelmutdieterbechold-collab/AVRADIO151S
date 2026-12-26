@@ -1,0 +1,23 @@
+[Unit]
+Description=AVRADIO151S example Gerbera radio server
+Wants=network-online.target
+Requires=avradio151s-example-firewall.service avradio151s-example-relay.service
+After=network-online.target avradio151s-example-firewall.service avradio151s-example-relay.service
+
+[Service]
+Type=simple
+User=gerbera
+Group=gerbera
+ExecStartPre=/usr/bin/gerbera -c /etc/avradio151s-example/config.xml -e enp3s0 -p 52002 --check-config
+ExecStart=/usr/bin/gerbera -c /etc/avradio151s-example/config.xml -e enp3s0 -p 52002
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/avradio151s-example
+PrivateTmp=true
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

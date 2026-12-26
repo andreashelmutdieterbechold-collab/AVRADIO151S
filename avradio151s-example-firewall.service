@@ -1,0 +1,12 @@
+[Unit]
+Description=AVRADIO151S example LAN firewall
+After=network.target nftables.service
+Before=avradio151s-example-relay.service avradio151s-example-dlna.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/avradio151s-example/firewall.nft
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

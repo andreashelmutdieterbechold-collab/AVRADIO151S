@@ -1,0 +1,23 @@
+[Unit]
+Description=AVRADIO151S example HTTP audio relay
+Wants=network-online.target
+Requires=avradio151s-example-firewall.service
+After=network-online.target avradio151s-example-firewall.service
+
+[Service]
+Type=simple
+User=gerbera
+Group=gerbera
+ExecStart=/usr/bin/python3 -u /opt/avradio151s-example/radio-relay.py --bind 192.168.1.10 --allow 192.168.1.10 --allow 192.168.1.20 --config /etc/avradio151s-example/radio.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+TimeoutStopSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

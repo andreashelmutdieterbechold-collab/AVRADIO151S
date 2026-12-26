@@ -1,0 +1,10 @@
+{
+    "beispiel-eins": {
+        "name": "Beispiel Eins",
+        "url": "https://example.org/authorized-stream-one.mp3"
+    },
+    "beispiel-zwei": {
+        "name": "Beispiel Zwei",
+        "url": "https://example.org/authorized-stream-two.mp3"
+    }
+}

@@ -1,0 +1,11 @@
+# Example addresses only. Adjust both addresses and the LAN interface.
+table inet avradio151s_example
+flush table inet avradio151s_example
+table inet avradio151s_example {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        iifname "lo" tcp dport { 52002, 52003 } counter accept
+        iifname "enp3s0" ip saddr 192.168.1.20 ip daddr 192.168.1.10 tcp dport { 52002, 52003 } counter accept
+        tcp dport { 52002, 52003 } counter drop
+    }
+}
